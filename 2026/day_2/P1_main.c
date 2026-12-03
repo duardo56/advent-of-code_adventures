@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 //define the order of colors 
 char beacon_order[]  = {'r','o','y','g','b','v'}; 
@@ -24,7 +25,7 @@ char *readFile(char *fileName)
   
   //Null terminate C string 
   cod[n] = '\0'; 
-  
+ 
   return cod; 
 }
 
@@ -32,14 +33,27 @@ char *readFile(char *fileName)
 int main(void) {
     char *program = readFile("input.txt"); 
      //iterate through the string using the known order of beacons 
-     size_t p_lenght = sizeof(program);
+     size_t p_length = strlen(program);
+     printf("size of program char lenght: %d",p_length);
      int b_I = 0; //beacon index 
      for(int i = 0 ; i < p_length ; i++)
      {
-         if(b_I ==5 )
+         
+          printf("%c : %c\n",program[i],beacon_order[b_I]);
+         //then write the distance from one progam instruction to the other 
+         //assume 1st instruction is aligned to beacon index 
+         if((unsigned char)program[i] == (unsigned char)beacon_order[b_I])
+         {
+           printf(" %c , %c\n",program[i],beacon_order[b_I]);
+       
+          printf("beachon index: %d \n",b_I++);
+    
+          }        
+              
+          b_I++; //found then increment beacon index
+         if(b_I > 5 ){
            b_I = 0; //reset becon index 
-           
-         //then write 
+         }
      }
      
     return 0;
