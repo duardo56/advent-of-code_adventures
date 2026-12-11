@@ -4,8 +4,12 @@
 
 //define the order of colors 
 char beacon_order[]  = {'r','o','y','g','b','v'}; 
-int total_steps[1000]; //define arbritary int array 
-int stp_indx; //index for step array 
+
+int beacon_steps(int steps){
+   //iterate through the array, and count the steps mathamateicall 
+  
+   
+     }
 
 
 //read from file 
@@ -15,6 +19,7 @@ char *readFile(char *fileName)
   char *cod; 
   size_t n = 0; 
   int c; 
+  int steps = 0; //number of steps 
   
   if (file == NULL)
     return NULL; //could not open file 
@@ -28,7 +33,7 @@ char *readFile(char *fileName)
   
   //Null terminate C string 
   cod[n] = '\0'; 
- 
+  
   return cod; 
 }
 
@@ -36,40 +41,20 @@ char *readFile(char *fileName)
 int main(void) {
     char *program = readFile("input.txt"); 
      //iterate through the string using the known order of beacons 
-     size_t p_length = strlen(program); 
+     size_t p_lenght = strlen(program);
      int b_I = 0; //beacon index 
-     int steps = 0 ; //count number of steps that lead to the next instruction 
-     for(int i = 0 ; i < p_length ; i++)
+     for(int i = 0 ; i < p_lenght; i++)
      {
          
-           //then write the distance from one progam instruction to the other 
-         //assume 1st instruction is aligned to beacon index 
-         if(program[i] == beacon_order[b_I])
-         {
-            //Result found 
-            
-           //add the number of steps it took to get to the mathced order 
-           total_steps[stp_indx] = steps; 
-           steps = 0 ; //found instruction and reset step counter  
-           stp_indx++;
-          }        
-              
-          b_I++; //not found go to next insruction
-          steps++; //increment step, since not fond 
-         if(b_I > 5 ){
-           b_I = 0; //reset becon index , back to beginnig of instruction 
-         }
+           if(program[i] == beacon_order[i]){
+             printf("found");
+             b_I++;
+             if(b_I ==5 )
+               b_I = 0; //reset becon index 
+           
+             }      
+         
      }
-     
-     //Add total amount of steps 
-     int total_size = (int)(sizeof(total_steps) / sizeof(total_steps[0]));
-     int final_steps = 0 ; //the amount of steps needed for robot to complete task 
-     for(int j =0 ; j < total_size ; j++)
-     {
-       final_steps += total_steps[j];
-       
-     }
-     printf("Total amount of robot steps: %d",final_steps);
      
     return 0;
 }
