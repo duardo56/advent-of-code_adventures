@@ -2,13 +2,26 @@
 #include <stdlib.h>
 #include <string.h>
 
+//Total distance
+int distance_total = 0; 
+
 //define the order of colors 
 char beacon_order[]  = {'r','o','y','g','b','v'}; 
 
-int beacon_steps(int steps){
-   //iterate through the array, and count the steps mathamateicall 
-  
-   
+int beacon_steps(char current, char next){
+   //iterate through the array, and count the steps mathamateically
+      //compare the current to the next one ? 
+         //now iterate through the beacon array 
+           int b_I = 0 ; 
+          
+              
+            while(program[i] == beacon_order[j]
+           {
+               
+               if(b_I > 5)
+                 b_I == 0; 
+           }       
+         return j; 
      }
 
 
@@ -45,14 +58,13 @@ int main(void) {
      int b_I = 0; //beacon index 
      for(int i = 0 ; i < p_lenght; i++)
      {
-         
-           if(program[i] == beacon_order[i]){
-             printf("found");
-             b_I++;
-             if(b_I ==5 )
-               b_I = 0; //reset becon index 
-           
+         //first check the what its on and the distance 
+            if(program[i] == 0){
+                beacon_steps(program[i],program[i]);    
              }      
+             else {
+                beacon_steps(program[i],program[i+1]); 
+               }
          
      }
      
