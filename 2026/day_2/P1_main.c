@@ -12,16 +12,27 @@ int beacon_steps(char current, char next){
    //iterate through the array, and count the steps mathamateically
       //compare the current to the next one ? 
          //now iterate through the beacon array 
-           int b_I = 0 ; 
-          
-              
-            while(program[i] == beacon_order[j]
-           {
-               
-               if(b_I > 5)
-                 b_I == 0; 
-           }       
-         return j; 
+      int steps = 0 ; 
+      int cur_index ; 
+      int next_index; 
+      for(int i = 0; i <5 ; i++){
+          if(current == beacon_order[i])
+            cur_index = i;
+        }
+      for(int j = 0 ; j <5 ; j++)
+      {
+          if(next == beacon_order[j])
+            next_index = j; 
+        }
+      
+      while
+      {
+        
+      }
+      
+      
+      
+      
      }
 
 
